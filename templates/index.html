@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agri Insights - Smart Farming Solutions</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e5128 0%, #2d8a3f 100%);
+            min-height: 100vh;
+        }
+        /* HEADER */
+        
+        header {
+            background: linear-gradient(135deg, #0f3d1f 0%, #1e5128 100%);
+            color: white;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+        }
+        
+        .logo-text h1 {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        .logo-text p {
+            font-size: 12px;
+            color: #a8d5a8;
+        }
+        
+        .header-controls {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .lang-btn button {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            background: white;
+            color: #1e5128;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        
+        .lang-btn button:hover {
+            background: #a8d5a8;
+        }
+        /* HERO SECTION */
+        
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 40px 20px;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            animation: slideInUp 0.8s ease;
+        }
+        
+        .hero-content h2 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero-content p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            color: #e8f5e9;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 15px 40px;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: bold;
+        }
+        
+        .btn-primary {
+            background: white;
+            color: #1e5128;
+        }
+        
+        .btn-primary:hover {
+            background: #a8d5a8;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-secondary {
+            background: #4caf50;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .btn-secondary:hover {
+            background: white;
+            color: #1e5128;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+        /* FEATURES SECTION */
+        
+        .features {
+            padding: 80px 40px;
+            background: white;
+        }
+        
+        .features h3 {
+            text-align: center;
+            font-size: 36px;
+            color: #1e5128;
+            margin-bottom: 50px;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .feature-card {
+            background: #f5f5f5;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            transition: 0.3s;
+            animation: fadeInUp 0.8s ease;
+        }
+        
+        .feature-card:hover {
+            background: #e8f5e9;
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+        
+        .feature-card h4 {
+            color: #1e5128;
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+        
+        .feature-card p {
+            color: #555;
+            line-height: 1.6;
+        }
+        /* GOVERNMENT SCHEMES */
+        
+        .schemes {
+            padding: 80px 40px;
+            background: #f9f9f9;
+        }
+        
+        .schemes h3 {
+            text-align: center;
+            font-size: 36px;
+            color: #1e5128;
+            margin-bottom: 50px;
+        }
+        
+        .schemes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .scheme-card {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            border-left: 5px solid #4caf50;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            animation: slideInLeft 0.8s ease;
+        }
+        
+        .scheme-card h4 {
+            color: #1e5128;
+            margin-bottom: 10px;
+        }
+        
+        .scheme-card p {
+            color: #555;
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+        
+        .scheme-card a {
+            color: #4caf50;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        
+        .scheme-card a:hover {
+            color: #1e5128;
+        }
+        /* ANIMATIONS */
+        
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        /* FOOTER */
+        
+        footer {
+            background: #0f3d1f;
+            color: white;
+            padding: 30px 40px;
+            text-align: center;
+            border-top: 3px solid #4caf50;
+        }
+        
+        footer p {
+            margin: 5px 0;
+        }
+        /* RESPONSIVE */
+        
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .hero-content h2 {
+                font-size: 32px;
+            }
+            .hero-content p {
+                font-size: 16px;
+            }
+            .hero-buttons {
+                flex-direction: column;
+            }
+            .btn {
+                width: 100%;
+            }
+            .features,
+            .schemes {
+                padding: 40px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="logo-section">
+            <div class="logo-img">🌾</div>
+            <div class="logo-text">
+                <h1 id="logoTitle">Agri Insights</h1>
+                <p id="logoSubtitle">Smart Farming Solutions</p>
+            </div>
+        </div>
+
+        <div class="header-controls">
+            <div class="lang-btn">
+                <button onclick="changeLang('en')">English</button>
+                <button onclick="changeLang('ta')">தமிழ்</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2 id="heroTitle">🌱 Welcome to Smart Farming</h2>
+            <p id="heroSubtitle">Empowering farmers with technology for better crops, better harvest, and better future</p>
+
+            <div class="hero-buttons">
+                <a href="/register" class="btn btn-primary" id="getStartedBtn">Get Started</a>
+                <a href="/login" class="btn btn-secondary" id="signInBtn">Sign In</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section class="features">
+        <h3 id="featuresTitle">✨ Key Features</h3>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h4 id="feature1Title">Farm Dashboard</h4>
+                <p id="feature1Text">Manage and track all your crops in one place with detailed analytics</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🌿</div>
+                <h4 id="feature2Title">Crop Variety Info</h4>
+                <p id="feature2Text">Get recommendations based on soil type, season, and location</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🌦️</div>
+                <h4 id="feature3Title">Real-time Weather</h4>
+                <p id="feature3Text">Live weather data and AI crop recommendations for your region</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <h4 id="feature4Title">Market Prices</h4>
+                <p id="feature4Text">Check current crop prices in your local markets</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📈</div>
+                <h4 id="feature5Title">Cost Tracking</h4>
+                <p id="feature5Text">Track expenses week-by-week and calculate total production cost</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🤖</div>
+                <h4 id="feature6Title">AI Assistant</h4>
+                <p id="feature6Text">Ask questions about farming, get instant expert advice</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- GOVERNMENT SCHEMES -->
+    <section class="schemes">
+        <h3 id="schemesTitle">🏛️ Indian Government Schemes for Farmers</h3>
+        <div class="schemes-grid">
+            <div class="scheme-card">
+                <h4>PM-KISAN</h4>
+                <p id="scheme1Text">Direct income support to farmers: ₹6,000 per year</p>
+                <a href="https://pmkisan.gov.in/" target="_blank" id="scheme1Link">Learn More →</a>
+            </div>
+
+            <div class="scheme-card">
+                <h4 id="scheme2Title">Pradhan Mantri Fasal Bima Yojana</h4>
+                <p id="scheme2Text">Crop insurance scheme with premium subsidy</p>
+                <a href="https://pmfby.gov.in/" target="_blank" id="scheme2Link">Learn More →</a>
+            </div>
+
+            <div class="scheme-card">
+                <h4 id="scheme3Title">Soil Health Card Scheme</h4>
+                <p id="scheme3Text">Free soil testing and health card distribution</p>
+                <a href="https://soilhealth.dac.gov.in/" target="_blank" id="scheme3Link">Learn More →</a>
+            </div>
+
+            <div class="scheme-card">
+                <h4 id="scheme4Title">TN Free Electricity</h4>
+                <p id="scheme4Text">Free electricity for agricultural pumps in Tamil Nadu</p>
+                <a href="#" target="_blank" id="scheme4Link">Learn More →</a>
+            </div>
+
+            <div class="scheme-card">
+                <h4 id="scheme5Title">Kisan Credit Card</h4>
+                <p id="scheme5Text">Easy credit facility for farming and livestock</p>
+                <a href="#" target="_blank" id="scheme5Link">Learn More →</a>
+            </div>
+
+            <div class="scheme-card">
+                <h4 id="scheme6Title">Pradhan Mantri Krishi Sinchayee Yojana</h4>
+                <p id="scheme6Text">Irrigation development and water conservation</p>
+                <a href="https://pmksy.gov.in/" target="_blank" id="scheme6Link">Learn More →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p id="footerText">© 2026 Agri Insights | Smart Farming System</p>
+        <p id="footerSubtext">Empowering farmers with technology and knowledge</p>
+    </footer>
+
+    <script>
+        const translations = {
+            en: {
+                logoTitle: "Agri Insights",
+                logoSubtitle: "Smart Farming Solutions",
+                heroTitle: "🌱 Welcome to Smart Farming",
+                heroSubtitle: "Empowering farmers with technology for better crops, better harvest, and better future",
+                getStartedBtn: "Get Started",
+                signInBtn: "Sign In",
+                featuresTitle: "✨ Key Features",
+                feature1Title: "Farm Dashboard",
+                feature1Text: "Manage and track all your crops in one place with detailed analytics",
+                feature2Title: "Crop Variety Info",
+                feature2Text: "Get recommendations based on soil type, season, and location",
+                feature3Title: "Real-time Weather",
+                feature3Text: "Live weather data and AI crop recommendations for your region",
+                feature4Title: "Market Prices",
+                feature4Text: "Check current crop prices in your local markets",
+                feature5Title: "Cost Tracking",
+                feature5Text: "Track expenses week-by-week and calculate total production cost",
+                feature6Title: "AI Assistant",
+                feature6Text: "Ask questions about farming, get instant expert advice",
+                schemesTitle: "🏛️ Indian Government Schemes for Farmers",
+                scheme1Text: "Direct income support to farmers: ₹6,000 per year",
+                scheme1Link: "Learn More →",
+                scheme2Title: "Pradhan Mantri Fasal Bima Yojana",
+                scheme2Text: "Crop insurance scheme with premium subsidy",
+                scheme2Link: "Learn More →",
+                scheme3Title: "Soil Health Card Scheme",
+                scheme3Text: "Free soil testing and health card distribution",
+                scheme3Link: "Learn More →",
+                scheme4Title: "TN Free Electricity",
+                scheme4Text: "Free electricity for agricultural pumps in Tamil Nadu",
+                scheme4Link: "Learn More →",
+                scheme5Title: "Kisan Credit Card",
+                scheme5Text: "Easy credit facility for farming and livestock",
+                scheme5Link: "Learn More →",
+                scheme6Title: "Pradhan Mantri Krishi Sinchayee Yojana",
+                scheme6Text: "Irrigation development and water conservation",
+                scheme6Link: "Learn More →",
+                footerText: "© 2026 Agri Insights | Smart Farming System",
+                footerSubtext: "Empowering farmers with technology and knowledge"
+            },
+            ta: {
+                logoTitle: "விவசாய நுண்ணறிவு",
+                logoSubtitle: "ஸ்மார்ட் விவசாய தீர்வுகள்",
+                heroTitle: "🌱 ஸ்மார்ட் விவசாயத்திற்கு வரவேற்கிறோம்",
+                heroSubtitle: "விவசாயிகளுக்கு சிறந்த பயிர், சிறந்த урожай மற்றும் சிறந்த எதிர்காலத்திற்கான தொழில்நுட்பம்",
+                getStartedBtn: "தொடங்குங்கள்",
+                signInBtn: "உள்நுழையுங்கள்",
+                featuresTitle: "✨ முக்கிய அம்சங்கள்",
+                feature1Title: "பண்ணை டேஷ்போர்டு",
+                feature1Text: "உங்கள் அனைத்து பயிர்களை ஒரே இடத்தில் நிர்வகிக்க மற்றும் கண்காணிக்க",
+                feature2Title: "பயிர் வகை தகவல்",
+                feature2Text: "மண் வகை, பருவகாலம் மற்றும் இடத்தின் அடிப்படையில் பரிந்துரைகளைப் பெறுங்கள்",
+                feature3Title: "நிஜ நேர வானிலை",
+                feature3Text: "உங்கள் பிராந்தியத்திற்கான நேரலை வானிலை தரவு மற்றும் AI பயிர் பரிந்துரைகள்",
+                feature4Title: "சந்தை விலைகள்",
+                feature4Text: "உங்கள் உள்ளூர் சந்தைகளில் தற்போதைய பயிர் விலைகளைச் சரிபார்க்கவும்",
+                feature5Title: "செலவு கண்காணிப்பு",
+                feature5Text: "வாரத்திற்கு வாரம் செலவுகளைக் கண்காணிக்கவும் மற்றும் மொத்த உற்பత்தி செலவைக் கணக்கிடவும்",
+                feature6Title: "AI உதவி",
+                feature6Text: "விவசாயத்தைப் பற்றி கேள்விகள் கேட்கவும், உடனடி நிபுணர் ஆலோசனைப் பெறவும்",
+                schemesTitle: "🏛️ விவசாயிகளுக்கான இந்திய அரசு திட்டங்கள்",
+                scheme1Text: "விவசாயிகளுக்கு நேரடி வருமான ஆதரவு: ₹6,000 ஆண்டுக்கு",
+                scheme1Link: "மேலும் அறிய →",
+                scheme2Title: "பிரதான மந்திரி பயிர் பீமா யோஜனை",
+                scheme2Text: "பிரீமியம் மானியம் கொண்ட பயிர் காப்பீட்டு திட்டம்",
+                scheme2Link: "மேலும் அறிய →",
+                scheme3Title: "மண் சுகாதார அட்டை திட்டம்",
+                scheme3Text: "இலவச மண் சோதனை மற்றும் சுகாதார அட்டை விநியோகம்",
+                scheme3Link: "மேலும் அறிய →",
+                scheme4Title: "TN இலவச மின்சாரம்",
+                scheme4Text: "தமிழ்நாட்டில் விவசாய பம்புகளுக்கு இலவச மின்சாரம்",
+                scheme4Link: "மேலும் அறிய →",
+                scheme5Title: "கிஸான் கிரெடிட் கார்டு",
+                scheme5Text: "விவசாயம் மற்றும் கால்நடை வளர்ப்புக்கான சহজ கடன் வசதி",
+                scheme5Link: "மேலும் அறிய →",
+                scheme6Title: "பிரதான மந்திரி கிரிஷி சिंचayee Yojana",
+                scheme6Text: "நீர்ப்பாசன வளர்ச்சி மற்றும் நீர் பாதுகாப்பு",
+                scheme6Link: "மேலும் அறிய →",
+                footerText: "© 2026 விவசாய நுண்ணறிவு | ஸ்மார்ட் விவசாய அமைப்பு",
+                footerSubtext: "தொழில்நுட்பம் மற்றும் அறிவு கொண்டு விவசாயிகளுக்கு ஆற்றல் அளிக்க"
+            }
+        };
+
+        function changeLang(lang) {
+            const trans = translations[lang];
+            Object.keys(trans).forEach(key => {
+                const element = document.getElementById(key);
+                if (element) {
+                    if (key.includes('Link') && element.tagName === 'A') {
+                        element.textContent = trans[key];
+                    } else {
+                        element.textContent = trans[key];
+                        element.innerHTML = trans[key];
+                    }
+                }
+            });
+        }
+
+        // Set default language to English
+        changeLang('en');
+    </script>
+</body>
+
+</html>

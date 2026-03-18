@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Variety - Agri Insights</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+        }
+        /* HEADER */
+        
+        header {
+            background: linear-gradient(135deg, #0f3d1f 0%, #1e5128 100%);
+            color: white;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-img {
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+        
+        .logo-text h1 {
+            font-size: 20px;
+        }
+        
+        .header-controls {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .lang-btn button {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            background: white;
+            color: #1e5128;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        
+        .lang-btn button:hover {
+            background: #a8d5a8;
+        }
+        
+        .logout-btn {
+            background: #d32f2f;
+            color: white;
+            padding: 8px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+        
+        .logout-btn:hover {
+            background: #a00;
+        }
+        /* MAIN CONTAINER */
+        
+        .main-container {
+            display: flex;
+            min-height: calc(100vh - 70px);
+        }
+        /* SIDEBAR */
+        
+        .sidebar {
+            width: 250px;
+            background: linear-gradient(135deg, #1e5128 0%, #2d8a3f 100%);
+            color: white;
+            padding: 20px 0;
+            position: fixed;
+            height: calc(100vh - 70px);
+            overflow-y: auto;
+        }
+        
+        .sidebar ul {
+            list-style: none;
+        }
+        
+        .sidebar ul li {
+            padding: 15px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: 0.3s;
+        }
+        
+        .sidebar ul li:hover {
+            background: rgba(255, 255, 255, 0.1);
+            padding-left: 30px;
+        }
+        
+        .sidebar ul li a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            font-weight: 500;
+        }
+        /* CONTENT */
+        
+        .content {
+            margin-left: 250px;
+            flex: 1;
+            padding: 40px;
+        }
+        
+        .content h2 {
+            color: #1e5128;
+            margin-bottom: 30px;
+            font-size: 32px;
+        }
+        /* TIME INFO */
+        
+        .time-info {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .time-info p {
+            color: #333;
+            font-size: 16px;
+            margin: 5px 0;
+        }
+        
+        .time-info strong {
+            color: #1e5128;
+        }
+        /* FILTER SECTION */
+        
+        .filter-section {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .filter-section h3 {
+            color: #1e5128;
+            margin-bottom: 20px;
+        }
+        
+        .filters {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .filter-group label {
+            display: block;
+            color: #333;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+        
+        .filter-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+        
+        .filter-group select:focus {
+            outline: none;
+            border-color: #4caf50;
+            box-shadow: 0 0 5px rgba(76, 175, 80, 0.3);
+        }
+        
+        .filter-btn {
+            background: linear-gradient(135deg, #1e5128 0%, #4caf50 100%);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+            font-size: 16px;
+            height: fit-content;
+        }
+        
+        .filter-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(76, 175, 80, 0.3);
+        }
+        /* TABLE */
+        
+        .table-section {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        table th {
+            background: linear-gradient(135deg, #1e5128 0%, #2d8a3f 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: bold;
+        }
+        
+        table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+            color: #555;
+        }
+        
+        table tr:hover {
+            background: #f9f9f9;
+        }
+        /* FOOTER */
+        
+        footer {
+            background: linear-gradient(135deg, #0f3d1f 0%, #1e5128 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-top: 3px solid #4caf50;
+            margin-top: 40px;
+        }
+        
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 200px;
+            }
+            .content {
+                margin-left: 200px;
+                padding: 20px;
+            }
+            .filters {
+                grid-template-columns: 1fr;
+            }
+            table {
+                font-size: 12px;
+            }
+            table th,
+            table td {
+                padding: 8px;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .sidebar {
+                position: fixed;
+                transform: translateX(-100%);
+                width: 100%;
+                height: 100vh;
+                z-index: 999;
+                transition: 0.3s;
+            }
+            .sidebar.open {
+                transform: translateX(0);
+            }
+            .content {
+                margin-left: 0;
+                padding: 15px;
+            }
+            table {
+                font-size: 11px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="logo-section">
+            <div class="logo-img">🌾</div>
+            <div class="logo-text">
+                <h1 id="logoTitle">Agri Insights</h1>
+            </div>
+        </div>
+
+        <div class="header-controls">
+            <div class="lang-btn">
+                <button onclick="changeLang('en')">English</button>
+                <button onclick="changeLang('ta')">தமிழ்</button>
+            </div>
+            <a href="/logout" class="logout-btn" id="logoutBtn">Logout</a>
+        </div>
+    </header>
+
+    <!-- MAIN CONTAINER -->
+    <div class="main-container">
+        <!-- SIDEBAR -->
+        <div class="sidebar" id="sidebar">
+            <ul>
+                <li><a href="/home" id="nav0">🏠 Home</a></li>
+                <li><a href="/dashboard" id="nav1">📊 Dashboard</a></li>
+                <li><a href="/crop-variety" id="nav2">🌿 Crop Variety</a></li>
+                <li><a href="/weather" id="nav3">🌦️ Weather</a></li>
+                <li><a href="/market-price" id="nav4">💰 Market Price</a></li>
+                <li><a href="/chat-bot" id="nav5">🤖 Chat Bot</a></li>
+            </ul>
+        </div>
+
+        <!-- CONTENT -->
+        <div class="content">
+            <h2 id="pageTitle">🌿 Crop Variety Information</h2>
+
+            <!-- TIME INFO -->
+            <div class="time-info">
+                <p id="dateTimeText"><strong id="dateTimeLabel">Date & Time:</strong> <span id="datetime"></span></p>
+                <p id="seasonText"><strong id="seasonLabel">Current Season:</strong> <span id="season"></span></p>
+            </div>
+
+            <!-- FILTER SECTION -->
+            <div class="filter-section">
+                <h3 id="filterTitle">🔍 Filter Crops</h3>
+                <div class="filters">
+                    <div class="filter-group">
+                        <label id="soilLabel">Soil Type</label>
+                        <select id="soilType">
+                            <option value="">All Types</option>
+                            <option value="Clay">Clay</option>
+                            <option value="Loamy">Loamy</option>
+                            <option value="Sandy">Sandy</option>
+                            <option value="Black Soil">Black Soil</option>
+                            <option value="Red Soil">Red Soil</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label id="seasonFilterLabel">Season</label>
+                        <select id="seasonFilter">
+                            <option value="">All Seasons</option>
+                            <option value="Kharif">Kharif</option>
+                            <option value="Rabi">Rabi</option>
+                            <option value="Summer">Summer</option>
+                            <option value="Winter">Winter</option>
+                            <option value="All Year">All Year</option>
+                        </select>
+                    </div>
+
+                    <button class="filter-btn" onclick="loadCropData()" id="filterBtn">Apply Filters</button>
+                </div>
+            </div>
+
+            <!-- TABLE SECTION -->
+            <div class="table-section">
+                <table id="cropTable">
+                    <thead>
+                        <tr>
+                            <th id="cropNameCol">Crop Name</th>
+                            <th id="varietyCol">Variety</th>
+                            <th id="soilCol">Soil Type</th>
+                            <th id="seasonCol">Season</th>
+                            <th id="durationCol">Duration (Days)</th>
+                            <th id="waterCol">Water (mm)</th>
+                            <th id="fertilizerCol">Fertilizer (NPK)</th>
+                            <th id="yieldCol">Avg Yield</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cropBody">
+                        <tr>
+                            <td colspan="8" style="text-align: center; padding: 20px;" id="loadingText">Click "Apply Filters" to load crop data...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p id="footerText">© 2026 Agri Insights | Smart Farming System</p>
+    </footer>
+
+    <script>
+        const translations = {
+            en: {
+                logoTitle: "Agri Insights",
+                pageTitle: "🌿 Crop Variety Information",
+                filterTitle: "🔍 Filter Crops",
+                soilLabel: "Soil Type",
+                seasonFilterLabel: "Season",
+                filterBtn: "Apply Filters",
+                dateTimeLabel: "Date & Time:",
+                seasonLabel: "Current Season:",
+                cropNameCol: "Crop Name",
+                varietyCol: "Variety",
+                soilCol: "Soil Type",
+                seasonCol: "Season",
+                durationCol: "Duration (Days)",
+                waterCol: "Water (mm)",
+                fertilizerCol: "Fertilizer (NPK)",
+                yieldCol: "Avg Yield",
+                loadingText: "Click \"Apply Filters\" to load crop data...",
+                logoutBtn: "Logout",
+                nav0: "🏠 Home",
+                nav1: "📊 Dashboard",
+                nav2: "🌿 Crop Variety",
+                nav3: "🌦️ Weather",
+                nav4: "💰 Market Price",
+                nav5: "🤖 Chat Bot",
+                footerText: "© 2026 Agri Insights | Smart Farming System"
+            },
+            ta: {
+                logoTitle: "விவசாய நுண்ணறிவு",
+                pageTitle: "🌿 பயிர் வகை தகவல்",
+                filterTitle: "🔍 பயிர்களைக் கண்டறியவும்",
+                soilLabel: "மண் வகை",
+                seasonFilterLabel: "பருவகாலம்",
+                filterBtn: "வடிப்பான்களைப் பயன்படுத்தவும்",
+                dateTimeLabel: "தேதி மற்றும் நேரம்:",
+                seasonLabel: "தற்போதைய பருவகாலம்:",
+                cropNameCol: "பயிர் பெயர்",
+                varietyCol: "வகை",
+                soilCol: "மண் வகை",
+                seasonCol: "பருவகாலம்",
+                durationCol: "கால (நாட்கள்)",
+                waterCol: "நீர் (மி.மீ)",
+                fertilizerCol: "உரம��� (NPK)",
+                yieldCol: "சராசரி урожай",
+                loadingText: "பயிர் தரவை பதிவேற்ற \"வடிப்பான்களைப் பயன்படுத்தவும்\" என்பதைக் கிளிக் செய்யவும்...",
+                logoutBtn: "வெளியேறு",
+                nav0: "🏠 வீடு",
+                nav1: "📊 டாஷ்போர்டு",
+                nav2: "🌿 பயிர் வகை",
+                nav3: "🌦️ வானிலை",
+                nav4: "💰 சந்தை விலை",
+                nav5: "🤖 சாட் போட்",
+                footerText: "© 2026 விவசாய நுண்ணறிவு | ஸ்மார்ட் விவசாய அமைப்பு"
+            }
+        };
+
+        function changeLang(lang) {
+            const trans = translations[lang];
+            localStorage.setItem('lang', lang);
+            Object.keys(trans).forEach(key => {
+                const element = document.getElementById(key);
+                if (element) {
+                    element.textContent = trans[key];
+                }
+            });
+        }
+
+        function updateDateTime() {
+            const now = new Date();
+            document.getElementById('datetime').textContent = now.toLocaleString();
+
+            const month = now.getMonth() + 1;
+            let season = '';
+            if (month >= 6 && month <= 9) season = 'Kharif';
+            else if (month >= 10 && month <= 12) season = 'Rabi';
+            else if (month >= 1 && month <= 5) season = 'Summer';
+            else season = 'Winter';
+
+            document.getElementById('season').textContent = season;
+        }
+
+        async function loadCropData() {
+            const soilType = document.getElementById('soilType').value;
+            const season = document.getElementById('seasonFilter').value;
+
+            try {
+                const response = await fetch(`/api/crop-data?soil_type=${soilType}&season=${season}`);
+                const crops = await response.json();
+
+                const tbody = document.getElementById('cropBody');
+                if (crops.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="8" style="text-align: center; padding: 20px;">No crops found matching your criteria.</td></tr>';
+                    return;
+                }
+
+                tbody.innerHTML = crops.map(crop => `
+                    <tr>
+                        <td>${crop.crop_name}</td>
+                        <td>${crop.variety}</td>
+                        <td>${crop.soil_type}</td>
+                        <td>${crop.season}</td>
+                        <td>${crop.duration}</td>
+                        <td>${crop.water}</td>
+                        <td>${crop.fertilizer}</td>
+                        <td>${crop.yield}</td>
+                    </tr>
+                `).join('');
+            } catch (error) {
+                console.error(error);
+                alert('Failed to load crop data');
+            }
+        }
+
+        window.addEventListener('load', () => {
+            updateDateTime();
+            setInterval(updateDateTime, 1000);
+            changeLang(localStorage.getItem('lang') || 'en');
+        });
+    </script>
+</body>
+
+</html>

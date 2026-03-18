@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Agri Insights</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1574943320219-553eb213f72d?w=1200');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+        }
+        /* HEADER */
+        
+        header {
+            background: linear-gradient(135deg, #0f3d1f 0%, #1e5128 100%);
+            color: white;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-img {
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+        
+        .logo-text h1 {
+            font-size: 20px;
+        }
+        
+        .header-controls {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .lang-btn button {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            background: white;
+            color: #1e5128;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        
+        .lang-btn button:hover {
+            background: #a8d5a8;
+        }
+        /* MAIN */
+        
+        main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+        
+        .login-container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 50px 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 400px;
+            animation: slideUp 0.5s ease;
+        }
+        
+        .login-container h2 {
+            text-align: center;
+            color: #1e5128;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+        }
+        
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #4caf50;
+            box-shadow: 0 0 5px rgba(76, 175, 80, 0.3);
+        }
+        
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #1e5128 0%, #4caf50 100%);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 20px;
+        }
+        
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(76, 175, 80, 0.3);
+        }
+        
+        .register-link {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+        }
+        
+        .register-link a {
+            color: #4caf50;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        .register-link a:hover {
+            color: #1e5128;
+        }
+        
+        .home-btn {
+            display: block;
+            text-align: center;
+            margin-bottom: 20px;
+            color: #4caf50;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        .home-btn:hover {
+            color: #1e5128;
+        }
+        /* FOOTER */
+        
+        footer {
+            background: linear-gradient(135deg, #0f3d1f 0%, #1e5128 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-top: 3px solid #4caf50;
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @media (max-width: 500px) {
+            .login-container {
+                padding: 30px 20px;
+            }
+            header {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="logo-section">
+            <div class="logo-img">🌾</div>
+            <div class="logo-text">
+                <h1 id="logoTitle">Agri Insights</h1>
+            </div>
+        </div>
+
+        <div class="header-controls">
+            <div class="lang-btn">
+                <button onclick="changeLang('en')">English</button>
+                <button onclick="changeLang('ta')">தமிழ்</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN -->
+    <main>
+        <div class="login-container">
+            <a href="/" class="home-btn" id="homeBtn">← Home</a>
+
+            <h2 id="loginTitle">🌱 Sign In</h2>
+
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label id="emailLabel">Email Address</label>
+                    <input type="email" id="email" placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label id="passwordLabel">Password</label>
+                    <input type="password" id="password" placeholder="Enter your password" required>
+                </div>
+
+                <button type="submit" class="login-btn" id="loginBtn">Sign In</button>
+            </form>
+
+            <div class="register-link">
+                <span id="noAccountText">Don't have an account? </span>
+                <a href="/register" id="registerLinkText">Register Now</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p id="footerText">© 2026 Agri Insights | Smart Farming System</p>
+    </footer>
+
+    <script>
+        const translations = {
+            en: {
+                logoTitle: "Agri Insights",
+                homeBtn: "← Home",
+                loginTitle: "🌱 Sign In",
+                emailLabel: "Email Address",
+                passwordLabel: "Password",
+                loginBtn: "Sign In",
+                noAccountText: "Don't have an account? ",
+                registerLinkText: "Register Now",
+                footerText: "© 2026 Agri Insights | Smart Farming System"
+            },
+            ta: {
+                logoTitle: "விவசாய நுண்ணறிவு",
+                homeBtn: "← வீடு",
+                loginTitle: "🌱 உள்நுழையவும்",
+                emailLabel: "ஈமெயில் முகவரி",
+                passwordLabel: "கடவுச்சொல்",
+                loginBtn: "உள்நுழையவும்",
+                noAccountText: "கணக்கு இல்லையா? ",
+                registerLinkText: "இப்போது பதிவு செய்யவும்",
+                footerText: "© 2026 விவசாய நுண்ணறிவு | ஸ்மார்ட் விவசாய அமைப்பு"
+            }
+        };
+
+        function changeLang(lang) {
+            const trans = translations[lang];
+            Object.keys(trans).forEach(key => {
+                const element = document.getElementById(key);
+                if (element) {
+                    element.textContent = trans[key];
+                }
+            });
+        }
+
+        async function handleLogin(event) {
+            event.preventDefault();
+
+            const formData = {
+                email: document.getElementById('email').value,
+                password: document.getElementById('password').value
+            };
+
+            try {
+                const response = await fetch('/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                if (response.ok) {
+                    alert('Login successful!');
+                    window.location.href = '/home';
+                } else {
+                    const error = await response.json();
+                    alert(error.error || 'Login failed');
+                }
+            } catch (error) {
+                alert('Login failed. Please try again.');
+                console.error(error);
+            }
+        }
+
+        changeLang('en');
+    </script>
+</body>
+
+</html>

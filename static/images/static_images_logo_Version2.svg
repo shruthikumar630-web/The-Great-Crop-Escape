@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- Background Circle -->
+  <circle cx="100" cy="100" r="95" fill="#e8f5e9" stroke="#1e5128" stroke-width="2"/>
+  
+  <!-- Wheat/Crop Icon -->
+  <g transform="translate(100, 100)">
+    <!-- Stem -->
+    <line x1="0" y1="30" x2="0" y2="-40" stroke="#2d8a3f" stroke-width="3" stroke-linecap="round"/>
+    
+    <!-- Left grain head -->
+    <g transform="translate(-15, -35)">
+      <circle cx="0" cy="0" r="4" fill="#4caf50"/>
+      <circle cx="-6" cy="-8" r="3" fill="#4caf50"/>
+      <circle cx="-8" cy="0" r="3" fill="#4caf50"/>
+      <circle cx="-6" cy="8" r="3" fill="#4caf50"/>
+      <line x1="0" y1="0" x2="-8" y2="-10" stroke="#1e5128" stroke-width="1"/>
+      <line x1="0" y1="0" x2="-10" y2="0" stroke="#1e5128" stroke-width="1"/>
+      <line x1="0" y1="0" x2="-8" y2="10" stroke="#1e5128" stroke-width="1"/>
+    </g>
+    
+    <!-- Center grain head -->
+    <g transform="translate(0, -45)">
+      <circle cx="0" cy="0" r="5" fill="#4caf50"/>
+      <circle cx="-8" cy="-8" r="4" fill="#4caf50"/>
+      <circle cx="-10" cy="0" r="4" fill="#4caf50"/>
+      <circle cx="-8" cy="8" r="4" fill="#4caf50"/>
+      <circle cx="8" cy="-8" r="4" fill="#4caf50"/>
+      <circle cx="10" cy="0" r="4" fill="#4caf50"/>
+      <circle cx="8" cy="8" r="4" fill="#4caf50"/>
+    </g>
+    
+    <!-- Right grain head -->
+    <g transform="translate(15, -35)">
+      <circle cx="0" cy="0" r="4" fill="#4caf50"/>
+      <circle cx="6" cy="-8" r="3" fill="#4caf50"/>
+      <circle cx="8" cy="0" r="3" fill="#4caf50"/>
+      <circle cx="6" cy="8" r="3" fill="#4caf50"/>
+      <line x1="0" y1="0" x2="8" y2="-10" stroke="#1e5128" stroke-width="1"/>
+      <line x1="0" y1="0" x2="10" y2="0" stroke="#1e5128" stroke-width="1"/>
+      <line x1="0" y1="0" x2="8" y2="10" stroke="#1e5128" stroke-width="1"/>
+    </g>
+    
+    <!-- Roots -->
+    <g transform="translate(0, 30)">
+      <line x1="0" y1="0" x2="-8" y2="15" stroke="#1e5128" stroke-width="2" stroke-linecap="round"/>
+      <line x1="0" y1="0" x2="0" y2="18" stroke="#1e5128" stroke-width="2" stroke-linecap="round"/>
+      <line x1="0" y1="0" x2="8" y2="15" stroke="#1e5128" stroke-width="2" stroke-linecap="round"/>
+    </g>
+  </g>
+  
+  <!-- Text -->
+  <text x="100" y="165" font-size="18" font-weight="bold" fill="#1e5128" text-anchor="middle" font-family="Arial">
+    Agri Insights
+  </text>
+</svg>

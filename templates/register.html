@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Agri Insights</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1574943320219-553eb213f72d?w=1200');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+        }
+        /* HEADER */
+        
+        header {
+            background: linear-gradient(135deg, #0f3d1f 0%, #1e5128 100%);
+            color: white;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-img {
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+        
+        .logo-text h1 {
+            font-size: 20px;
+        }
+        
+        .header-controls {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .lang-btn button {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            background: white;
+            color: #1e5128;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        
+        .lang-btn button:hover {
+            background: #a8d5a8;
+        }
+        /* MAIN CONTENT */
+        
+        main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+        
+        .register-container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 450px;
+            animation: slideUp 0.5s ease;
+        }
+        
+        .register-container h2 {
+            text-align: center;
+            color: #1e5128;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 6px;
+            color: #333;
+            font-weight: 500;
+        }
+        
+        input,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+        
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #4caf50;
+            box-shadow: 0 0 5px rgba(76, 175, 80, 0.3);
+        }
+        
+        .adviser-fields {
+            display: none;
+            background: #f0f7f0;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #4caf50;
+        }
+        
+        .adviser-fields.show {
+            display: block;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #1e5128 0%, #4caf50 100%);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 20px;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(76, 175, 80, 0.3);
+        }
+        
+        .login-link {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+        }
+        
+        .login-link a {
+            color: #4caf50;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        .login-link a:hover {
+            color: #1e5128;
+        }
+        /* FOOTER */
+        
+        footer {
+            background: linear-gradient(135deg, #0f3d1f 0%, #1e5128 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-top: 3px solid #4caf50;
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @media (max-width: 500px) {
+            .register-container {
+                padding: 20px;
+            }
+            header {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="logo-section">
+            <div class="logo-img">🌾</div>
+            <div class="logo-text">
+                <h1 id="logoTitle">Agri Insights</h1>
+            </div>
+        </div>
+
+        <div class="header-controls">
+            <div class="lang-btn">
+                <button onclick="changeLang('en')">English</button>
+                <button onclick="changeLang('ta')">தமிழ்</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN -->
+    <main>
+        <div class="register-container">
+            <h2 id="registerTitle">🌱 Register</h2>
+
+            <form id="registerForm" onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label id="nameLabel">Full Name</label>
+                    <input type="text" name="name" id="name" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label id="emailLabel">Email Address</label>
+                    <input type="email" name="email" id="email" placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label id="passwordLabel">Password</label>
+                    <input type="password" name="password" id="password" placeholder="Enter password" required>
+                </div>
+
+                <div class="form-group">
+                    <label id="phoneLabel">Phone Number</label>
+                    <input type="tel" name="phone" id="phone" placeholder="Enter 10-digit phone number" required maxlength="10">
+                </div>
+
+                <div class="form-group">
+                    <label id="roleLabel">Select Role</label>
+                    <select name="role" id="role" required onchange="toggleAdviserFields()">
+                        <option value="">Select your role</option>
+                        <option value="farmer" id="farmerOption">Farmer</option>
+                        <option value="adviser" id="adviserOption">Agriculture Adviser</option>
+                    </select>
+                </div>
+
+                <!-- ADVISER SPECIFIC FIELDS -->
+                <div class="adviser-fields" id="adviserFields">
+                    <h4 id="adviserDetailsTitle">Adviser Details</h4>
+                    <div class="form-group">
+                        <label id="orgLabel">Organization Name</label>
+                        <input type="text" name="organization" id="organization" placeholder="Enter organization name">
+                    </div>
+
+                    <div class="form-group">
+                        <label id="professionLabel">Profession</label>
+                        <input type="text" name="profession" id="profession" placeholder="Enter your profession">
+                    </div>
+
+                    <div class="form-group">
+                        <label id="jobTitleLabel">Job Title</label>
+                        <input type="text" name="job_title" id="job_title" placeholder="Enter your job title">
+                    </div>
+
+                    <div class="form-group">
+                        <label id="govIdLabel">Government ID / Employee ID</label>
+                        <input type="text" name="gov_id" id="gov_id" placeholder="Enter ID">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label id="locationLabel">Village / Location</label>
+                    <input type="text" name="location" id="location" placeholder="Enter your location" required>
+                </div>
+
+                <button type="submit" class="submit-btn" id="createBtn">Create Account</button>
+            </form>
+
+            <div class="login-link">
+                <span id="haveAccountText">Already have an account? </span>
+                <a href="/login" id="loginLinkText">Sign In</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p id="footerText">© 2026 Agri Insights | Smart Farming System</p>
+    </footer>
+
+    <script>
+        const translations = {
+            en: {
+                logoTitle: "Agri Insights",
+                registerTitle: "🌱 Register",
+                nameLabel: "Full Name",
+                emailLabel: "Email Address",
+                passwordLabel: "Password",
+                phoneLabel: "Phone Number",
+                roleLabel: "Select Role",
+                farmerOption: "Farmer",
+                adviserOption: "Agriculture Adviser",
+                orgLabel: "Organization Name",
+                professionLabel: "Profession",
+                jobTitleLabel: "Job Title",
+                govIdLabel: "Government ID / Employee ID",
+                locationLabel: "Village / Location",
+                adviserDetailsTitle: "Adviser Details",
+                createBtn: "Create Account",
+                haveAccountText: "Already have an account? ",
+                loginLinkText: "Sign In",
+                footerText: "© 2026 Agri Insights | Smart Farming System"
+            },
+            ta: {
+                logoTitle: "விவசாய நுண்ணறிவு",
+                registerTitle: "🌱 பதிவு செய்யவும்",
+                nameLabel: "முழு பெயர்",
+                emailLabel: "ஈமெயில் முகவரி",
+                passwordLabel: "கடவுச்சொல்",
+                phoneLabel: "தொலைபேசி எண்",
+                roleLabel: "பங்கு தேர்ந்தெடுக்கவும்",
+                farmerOption: "விவசாயி",
+                adviserOption: "விவசாய ஆலோசகர்",
+                orgLabel: "அமைப்பு பெயர்",
+                professionLabel: "தொழிலை",
+                jobTitleLabel: "பணி பெயர்",
+                govIdLabel: "அரசு அடையாள / ஊழியர் ID",
+                locationLabel: "கிராமம் / இருப்பிடம்",
+                adviserDetailsTitle: "ஆலோசகர் விவரங்கள்",
+                createBtn: "கணக்கை உருவாக்கவும்",
+                haveAccountText: "ஏற்கனவே கணக்கு உள்ளதா? ",
+                loginLinkText: "உள்நுழையவும்",
+                footerText: "© 2026 விவசாய நுண்ணறிவு | ஸ்மார்ட் விவசாய அமைப்பு"
+            }
+        };
+
+        function changeLang(lang) {
+            const trans = translations[lang];
+            Object.keys(trans).forEach(key => {
+                const element = document.getElementById(key);
+                if (element) {
+                    if (key === 'loginLinkText' && element.tagName === 'A') {
+                        element.textContent = trans[key];
+                    } else {
+                        element.textContent = trans[key];
+                    }
+                }
+            });
+        }
+
+        function toggleAdviserFields() {
+            const role = document.getElementById('role').value;
+            const adviserFields = document.getElementById('adviserFields');
+
+            if (role === 'adviser') {
+                adviserFields.classList.add('show');
+            } else {
+                adviserFields.classList.remove('show');
+            }
+        }
+
+        async function handleRegister(event) {
+            event.preventDefault();
+
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                password: document.getElementById('password').value,
+                phone: document.getElementById('phone').value,
+                role: document.getElementById('role').value,
+                location: document.getElementById('location').value,
+                organization: document.getElementById('organization').value,
+                profession: document.getElementById('profession').value,
+                job_title: document.getElementById('job_title').value,
+                gov_id: document.getElementById('gov_id').value
+            };
+
+            try {
+                const response = await fetch('/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                if (response.ok) {
+                    alert('Account created successfully! Please login.');
+                    window.location.href = '/login';
+                } else {
+                    const error = await response.json();
+                    alert(error.error);
+                }
+            } catch (error) {
+                alert('Registration failed. Please try again.');
+                console.error(error);
+            }
+        }
+
+        changeLang('en');
+    </script>
+</body>
+
+</html>

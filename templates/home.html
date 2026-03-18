@@ -1,0 +1,711 @@
+{% extends "base.html" %} {% block title %}Home - Agri Insights{% endblock %} {% block content %}
+
+<!-- USER DATA -->
+<div data-user-id="{{ current_user.id if current_user else '' }}" data-user-name="{{ current_user.name if current_user else '' }}" data-user-role="{{ current_user.role if current_user else '' }}" style="display: none;"></div>
+
+<div class="container">
+    <h2 id="homeTitle">🏠 Home</h2>
+
+    <!-- SLIDESHOW -->
+    <div class="slideshow" id="slideshow">
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1574943320219-553eb213f72d?w=1200')">
+            <div class="slide-content">
+                <h3 id="slide1">📊 Farm Dashboard - Manage Your Crops</h3>
+            </div>
+        </div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1500595046891-b1d3ddbf17a3?w=1200')">
+            <div class="slide-content">
+                <h3 id="slide2">🌿 Crop Variety - Get Recommendations</h3>
+            </div>
+        </div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1515528254454-61fc7579ae51?w=1200')">
+            <div class="slide-content">
+                <h3 id="slide3">📈 Weekly Updates - Track Growth & Cost</h3>
+            </div>
+        </div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=1200')">
+            <div class="slide-content">
+                <h3 id="slide4">🌦️ Weather Data - Real-time Forecasts</h3>
+            </div>
+        </div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1460925895917-adf4e7884742?w=1200')">
+            <div class="slide-content">
+                <h3 id="slide5">💰 Market Prices - Check Crop Rates</h3>
+            </div>
+        </div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1531482615713-2afd69097998?w=1200')">
+            <div class="slide-content">
+                <h3 id="slide6">🤖 AI Assistant - Get Expert Advice</h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- GOVERNMENT NEWS SECTION -->
+    <div class="card">
+        <h3 id="newsTitle">📰 Government Schemes & Agricultural News</h3>
+        <div id="newsList" class="news-grid"></div>
+    </div>
+
+    <!-- POST SECTION (ADVISER ONLY) -->
+    <div class="card" id="postSection" style="display: none;">
+        <h3 id="postTitle">📢 Post Updates & Advice</h3>
+        <button class="btn btn-primary" onclick="togglePostForm()" id="postInfoBtn">+ Post Information</button>
+        <div class="post-form" id="postForm" style="display: none; margin-top: 20px;">
+            <textarea id="postContent" placeholder="Share your farming updates, news, or advice..."></textarea>
+            <button class="btn btn-primary" onclick="submitPost()" style="margin-top: 10px;">Post</button>
+        </div>
+    </div>
+
+    <!-- POSTS FEED -->
+    <div class="card">
+        <h3 id="postsTitle">📰 Latest Updates from Advisers</h3>
+        <div id="postsFeed">
+            <p id="noPosts">No posts yet. Check back soon!</p>
+        </div>
+    </div>
+</div>
+
+<style>
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 15px;
+    }
+    
+    h2 {
+        color: #1e5128;
+        margin-bottom: 30px;
+        font-size: 32px;
+    }
+    
+    .slideshow {
+        width: 100%;
+        height: 400px;
+        background-size: cover;
+        background-position: center;
+        border-radius: 10px;
+        margin-bottom: 30px;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    .slide {
+        display: none;
+        width: 100%;
+        height: 100%;
+        background-size: cover;
+        background-position: center;
+        animation: fadeIn 0.5s ease;
+    }
+    
+    .slide-content {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(0, 0, 0, 0.4);
+        color: white;
+        text-align: center;
+        padding: 20px;
+    }
+    
+    .slide-content h3 {
+        font-size: 28px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        color: white;
+    }
+    
+    .card {
+        background: white;
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        margin-bottom: 30px;
+        animation: slideInUp 0.5s ease;
+    }
+    
+    .card h3 {
+        color: #1e5128;
+        margin-bottom: 20px;
+        font-size: 20px;
+    }
+    
+    .news-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+    }
+    
+    .news-item {
+        background: #f9f9f9;
+        padding: 20px;
+        border-radius: 8px;
+        border-left: 4px solid #4caf50;
+        transition: 0.3s;
+        animation: slideInLeft 0.5s ease;
+    }
+    
+    .news-item:hover {
+        background: #e8f5e9;
+        transform: translateY(-5px);
+    }
+    
+    .news-item.scheme {
+        border-left-color: #2196f3;
+    }
+    
+    .news-item h4 {
+        color: #1e5128;
+        margin-bottom: 10px;
+        font-size: 16px;
+    }
+    
+    .news-item p {
+        color: #555;
+        font-size: 13px;
+        line-height: 1.5;
+        margin-bottom: 10px;
+    }
+    
+    .news-badge {
+        display: inline-block;
+        background: #4caf50;
+        color: white;
+        padding: 4px 12px;
+        border-radius: 12px;
+        font-size: 11px;
+        margin-bottom: 10px;
+    }
+    
+    .news-badge.scheme {
+        background: #2196f3;
+    }
+    
+    .news-badge.urgent {
+        background: #ff9800;
+    }
+    
+    .post-form textarea {
+        width: 100%;
+        padding: 15px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-size: 14px;
+        font-family: Arial;
+        resize: vertical;
+        min-height: 120px;
+        transition: 0.3s;
+    }
+    
+    .post-form textarea:focus {
+        outline: none;
+        border-color: #4caf50;
+        box-shadow: 0 0 5px rgba(76, 175, 80, 0.3);
+    }
+    
+    .post-item {
+        background: #f9f9f9;
+        padding: 15px;
+        border-left: 4px solid #4caf50;
+        margin-bottom: 15px;
+        border-radius: 6px;
+        animation: slideInLeft 0.5s ease;
+    }
+    
+    .post-item.adviser-post {
+        border-left-color: #ff9800;
+    }
+    
+    .post-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 10px;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+    
+    .post-author {
+        font-weight: bold;
+        color: #1e5128;
+    }
+    
+    .post-role {
+        display: inline-block;
+        background: #4caf50;
+        color: white;
+        padding: 3px 10px;
+        border-radius: 12px;
+        font-size: 11px;
+        margin-left: 8px;
+    }
+    
+    .post-role.adviser {
+        background: #ff9800;
+    }
+    
+    .post-time {
+        font-size: 12px;
+        color: #999;
+        width: 100%;
+    }
+    
+    .post-content {
+        color: #333;
+        line-height: 1.6;
+        margin-bottom: 10px;
+        font-size: 14px;
+    }
+    
+    .delete-post-btn {
+        background: #d32f2f;
+        color: white;
+        padding: 6px 12px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 11px;
+        transition: 0.3s;
+        white-space: nowrap;
+    }
+    
+    .delete-post-btn:hover {
+        background: #a00;
+    }
+    
+    .btn {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: 0.3s;
+        font-size: 14px;
+    }
+    
+    .btn-primary {
+        background: linear-gradient(135deg, #1e5128 0%, #4caf50 100%);
+        color: white;
+    }
+    
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 20px rgba(76, 175, 80, 0.3);
+    }
+    
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+        }
+        to {
+            opacity: 1;
+        }
+    }
+    
+    @keyframes slideInLeft {
+        from {
+            opacity: 0;
+            transform: translateX(-20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+    
+    @keyframes slideInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    @media (max-width: 768px) {
+        .container {
+            padding: 0 10px;
+        }
+        .slideshow {
+            height: 280px;
+        }
+        .slide-content h3 {
+            font-size: 18px;
+        }
+        .card {
+            padding: 15px;
+        }
+        .news-grid {
+            grid-template-columns: 1fr;
+        }
+        h2 {
+            font-size: 24px;
+        }
+    }
+    
+    @media (max-width: 480px) {
+        .slideshow {
+            height: 200px;
+        }
+        .slide-content h3 {
+            font-size: 14px;
+        }
+        h2 {
+            font-size: 20px;
+        }
+    }
+</style>
+
+<script>
+    const translations = {
+        en: {
+            homeTitle: "🏠 Home",
+            newsTitle: "📰 Government Schemes & Agricultural News",
+            postTitle: "📢 Post Updates & Advice",
+            postInfoBtn: "+ Post Information",
+            postsTitle: "📰 Latest Updates from Advisers",
+            noPosts: "No posts yet. Check back soon!",
+            slide1: "📊 Farm Dashboard - Manage Your Crops",
+            slide2: "🌿 Crop Variety - Get Recommendations",
+            slide3: "📈 Weekly Updates - Track Growth & Cost",
+            slide4: "🌦️ Weather Data - Real-time Forecasts",
+            slide5: "💰 Market Prices - Check Crop Rates",
+            slide6: "🤖 AI Assistant - Get Expert Advice",
+        },
+        ta: {
+            homeTitle: "🏠 வீடு",
+            newsTitle: "📰 அரசு திட்டங்கள் மற்றும் விவசாய செய்திகள்",
+            postTitle: "📢 அப்டேட்கள் மற்றும் ஆலோசனைகளைப் பதிவு செய்யவும்",
+            postInfoBtn: "+ தகவல்களை பதிவு செய்யவும்",
+            postsTitle: "📰 ஆலோசகர்களிடமிருந்து சமீபத்திய அப்டேட்கள்",
+            noPosts: "இன்னும் போஸ்ட் இல்லை. சீக்கிரம் திரும்பவும்!",
+            slide1: "📊 பண்ணை டாஷ்போர்டு - உங்கள் பயிர்களை நிர்வகிக்கவும்",
+            slide2: "🌿 பயிர் வகை - பரிந்துரைகளைப் பெறுங்கள்",
+            slide3: "📈 வாரம் வாரம் அப்டேட்கள் - வளர்ச்சி மற்றும் செலவைக் கண்காணிக்கவும்",
+            slide4: "🌦️ வானிலை தரவு - நிஜ நேர முன்கணிப்புகள்",
+            slide5: "💰 சந்தை விலைகள் - பயிர் விகிதங்களைச் சரிபார்க்கவும்",
+            slide6: "🤖 AI உதவி - நிபுணர் ஆலோசனைப் பெறவும்",
+        }
+    };
+
+    const governmentNews = {
+        en: [{
+            icon: "🌾",
+            title: "PM-KISAN Scheme",
+            category: "Scheme",
+            description: "Financial support of ₹6,000 per year to farmers.",
+            urgent: false
+        }, {
+            icon: "⚡",
+            title: "Free Electricity for Farmers",
+            category: "Scheme",
+            description: "Tamil Nadu government provides free electricity for agricultural purposes up to 10 HP motors.",
+            urgent: false
+        }, {
+            icon: "🛡️",
+            title: "Pradhan Mantri Fasal Bima Yojana",
+            category: "Scheme",
+            description: "Crop insurance scheme with premium of 2% for Kharif and 1.5% for Rabi crops.",
+            urgent: false
+        }, {
+            icon: "💧",
+            title: "Subsidy on Irrigation Equipment",
+            category: "Scheme",
+            description: "50% subsidy on drip irrigation, sprinklers, and other micro-irrigation systems.",
+            urgent: false
+        }, {
+            icon: "📈",
+            title: "Higher support prices for crops",
+            category: "News",
+            description: "Minimum support prices (MSP) announced for paddy, wheat, and pulses for upcoming season.",
+            urgent: true
+        }, {
+            icon: "🌧️",
+            title: "Weather Alert - Monsoon Expected",
+            category: "Alert",
+            description: "Southwest monsoon expected next week. Prepare your fields with proper drainage systems.",
+            urgent: true
+        }, {
+            icon: "🤝",
+            title: "Farmer Producer Organizations (FPO)",
+            category: "Scheme",
+            description: "Join FPOs to get better prices for crops and access to modern farming techniques.",
+            urgent: false
+        }, {
+            icon: "📚",
+            title: "Free Farming Training Programs",
+            category: "Scheme",
+            description: "Learn organic farming, pest management, and soil health from certified agricultural experts.",
+            urgent: false
+        }],
+        ta: [{
+            icon: "🌾",
+            title: "பிரதான மந்திரி கிஷான் நிதி",
+            category: "திட்டம்",
+            description: "விவசாயிகளுக்கு ஆண்டுக்கு ₹6,000 நிதி உதவி.",
+            urgent: false
+        }, {
+            icon: "⚡",
+            title: "விவசாயிகளுக்கு இலவச மின்சாரம்",
+            category: "திட்டம்",
+            description: "தமிழ்நாடு அரசு விவசாய நோக்கங்களுக்கு 10 HP வரை மோட்டாருக்கு இலவச மின்சாரம் வழங்குகிறது.",
+            urgent: false
+        }, {
+            icon: "🛡️",
+            title: "பிரதான மந்திரி பயிர் காப்பீட்டு திட்டம்",
+            category: "திட்டம்",
+            description: "பயிர் காப்பீட்டு திட்டம் - கஹாரிபுக்கு 2% மற்றும் ரபிக்கு 1.5% பிரீமியம்.",
+            urgent: false
+        }, {
+            icon: "💧",
+            title: "பாசன உபகரணங்களுக்கான மானியம்",
+            category: "திட்டம்",
+            description: "சொட்டு நீர்ப்பாசனம், தெளிப்பான் மற்றும் பிற நுண்ணீர்ப்பாசன அமைப்புக்கு 50% மானியம்.",
+            urgent: false
+        }, {
+            icon: "📈",
+            title: "பயிர்களுக்கான அதிக ஆதரண விலைகள்",
+            category: "செய்திகள்",
+            description: "நெல், கோதுமை மற்றும் பருப்பு வகைகளுக்கு குறைந்தபட்ச ஆதரண விலைகள் (MSP) அறிவிக்கப்பட்டுள்ளது.",
+            urgent: true
+        }, {
+            icon: "🌧️",
+            title: "வானிலை எச்சரிக்கை - பருவமழை எதிர்பார்க்கப்படுகிறது",
+            category: "எச்சரிக்கை",
+            description: "அடுத்த வாரம் தென்மேற்கு பருவமழை எதிர்பார்க்கப்படுகிறது.",
+            urgent: true
+        }, {
+            icon: "🤝",
+            title: "விவசாயி தயாரிப்பு நிறுவனங்கள் (FPO)",
+            category: "திட்டம்",
+            description: "FPO-ஐ சேரி பயிர்களுக்கு சிறந்த விலைகளையும் ஆधुनిक விவசாய நுட்பங்களையும் பெறுங்கள்.",
+            urgent: false
+        }, {
+            icon: "📚",
+            title: "இலவச விவசாய பயிற்சி திட்டங்கள்",
+            category: "திட்டம்",
+            description: "சான்றளிக்கப்பட்ட விவசாய நிபுணர்களிடமிருந்து இலவச விவசாய, பூச்சி மேலாண்மை கற்றுக்கொள்ளுங்கள்.",
+            urgent: false
+        }]
+    };
+
+    let currentSlide = 0;
+    let slides = [];
+    let currentLang = localStorage.getItem('lang') || 'en';
+
+    document.addEventListener('DOMContentLoaded', function() {
+
+        slides = document.querySelectorAll('.slide');
+
+        const userDataDiv = document.querySelector('[data-user-id]');
+        const userRole = userDataDiv ? userDataDiv.dataset.userRole : null;
+
+        if (userRole === 'adviser') {
+            document.getElementById('postSection').style.display = 'block';
+        }
+
+        if (slides.length > 0) {
+            slides[0].style.display = 'block';
+            setTimeout(showSlides, 5000);
+        }
+
+        loadGovernmentNews();
+        loadPosts();
+        applyLanguage();
+    });
+
+
+    function showSlides() {
+
+        if (slides.length === 0) return;
+
+        slides.forEach(slide => slide.style.display = "none");
+
+        currentSlide++;
+
+        if (currentSlide >= slides.length) {
+            currentSlide = 0;
+        }
+
+        slides[currentSlide].style.display = "block";
+
+        setTimeout(showSlides, 5000);
+    }
+
+
+    function loadGovernmentNews() {
+
+        const newsList = document.getElementById('newsList');
+        const news = governmentNews[currentLang] || governmentNews.en;
+
+        newsList.innerHTML = news.map(item => `
+        <div class="news-item ${item.category.toLowerCase() === 'scheme' ? 'scheme' : ''}">
+            
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+                <span style="font-size:24px">${item.icon}</span>
+                <h4 style="margin:0">${item.title}</h4>
+            </div>
+
+            <span class="news-badge 
+                ${item.category.toLowerCase() === 'scheme' ? 'scheme' : item.urgent ? 'urgent' : ''}">
+                ${item.category}
+            </span>
+
+            <p>${item.description}</p>
+
+        </div>
+    `).join('');
+    }
+
+
+    function togglePostForm() {
+
+        const form = document.getElementById('postForm');
+
+        form.style.display = form.style.display === 'none' ? 'block' : 'none';
+    }
+
+
+    async function submitPost() {
+
+        const content = document.getElementById('postContent').value.trim();
+
+        if (!content) {
+            alert("Please enter some content");
+            return;
+        }
+
+        try {
+
+            const response = await fetch('/api/create-post', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    content
+                })
+            });
+
+            if (response.ok) {
+
+                document.getElementById('postContent').value = "";
+                document.getElementById('postForm').style.display = "none";
+
+                loadPosts();
+
+                alert("Post created successfully!");
+
+            } else {
+                alert("Failed to post");
+            }
+
+        } catch (error) {
+            console.error(error);
+        }
+
+    }
+
+
+    async function loadPosts() {
+
+        try {
+
+            const response = await fetch('/api/get-posts');
+            const data = await response.json();
+            const posts = data.posts || [];
+
+            const feed = document.getElementById('postsFeed');
+
+            if (posts.length === 0) {
+
+                feed.innerHTML = `<p id="noPosts">${translations[currentLang].noPosts}</p>`;
+                return;
+            }
+
+            feed.innerHTML = posts.map(post => `
+
+            <div class="post-item ${post.author_role === 'adviser' ? 'adviser-post' : ''}">
+                
+                <div class="post-header">
+
+                    <div>
+                        <span class="post-author">${post.author}</span>
+
+                        <span class="post-role ${post.author_role === 'adviser' ? 'adviser' : ''}">
+                            ${post.author_role}
+                        </span>
+                    </div>
+
+                    ${post.can_delete ? 
+                        `<button class="delete-post-btn" onclick="deletePost(${post.id})">Delete</button>` 
+                        : ''}
+
+                </div>
+
+                <div class="post-time">${post.created_at}</div>
+
+                <div class="post-content">${post.content}</div>
+
+            </div>
+
+        `).join('');
+
+    } catch (error) {
+        console.error(error);
+    }
+
+}
+
+
+async function deletePost(postId) {
+
+    if (!confirm("Delete this post?")) return;
+
+    try {
+
+        await fetch(`/api/delete-post/${postId}`, {
+            method: "DELETE"
+        });
+
+        loadPosts();
+
+    } catch (error) {
+        console.error(error);
+    }
+
+}
+
+
+function applyLanguage() {
+
+    const trans = translations[currentLang];
+
+    Object.keys(trans).forEach(key => {
+
+        const element = document.getElementById(key);
+
+        if (element) {
+            element.textContent = trans[key];
+        }
+
+    });
+
+    loadGovernmentNews();
+}
+
+
+function changeLang(lang) {
+
+    currentLang = lang;
+
+    localStorage.setItem("lang", lang);
+
+    applyLanguage();
+}
+</script>
+
+{% endblock %}

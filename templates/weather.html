@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather - Agri Insights</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+        }
+        /* HEADER */
+        
+        header {
+            background: linear-gradient(135deg, #0f3d1f 0%, #1e5128 100%);
+            color: white;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-img {
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+        
+        .logo-text h1 {
+            font-size: 20px;
+        }
+        
+        .header-controls {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .lang-btn button {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            background: white;
+            color: #1e5128;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        
+        .lang-btn button:hover {
+            background: #a8d5a8;
+        }
+        
+        .logout-btn {
+            background: #d32f2f;
+            color: white;
+            padding: 8px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+        
+        .logout-btn:hover {
+            background: #a00;
+        }
+        /* MAIN CONTAINER */
+        
+        .main-container {
+            display: flex;
+            min-height: calc(100vh - 70px);
+        }
+        /* SIDEBAR */
+        
+        .sidebar {
+            width: 250px;
+            background: linear-gradient(135deg, #1e5128 0%, #2d8a3f 100%);
+            color: white;
+            padding: 20px 0;
+            position: fixed;
+            height: calc(100vh - 70px);
+            overflow-y: auto;
+        }
+        
+        .sidebar ul {
+            list-style: none;
+        }
+        
+        .sidebar ul li {
+            padding: 15px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: 0.3s;
+        }
+        
+        .sidebar ul li:hover {
+            background: rgba(255, 255, 255, 0.1);
+            padding-left: 30px;
+        }
+        
+        .sidebar ul li a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            font-weight: 500;
+        }
+        /* CONTENT */
+        
+        .content {
+            margin-left: 250px;
+            flex: 1;
+            padding: 40px;
+        }
+        
+        .content h2 {
+            color: #1e5128;
+            margin-bottom: 30px;
+            font-size: 32px;
+        }
+        /* WEATHER CARD */
+        
+        .weather-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        .search-section {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .search-section input {
+            flex: 1;
+            min-width: 200px;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+        
+        .search-section input:focus {
+            outline: none;
+            border-color: #4caf50;
+            box-shadow: 0 0 5px rgba(76, 175, 80, 0.3);
+        }
+        
+        .search-section button {
+            background: linear-gradient(135deg, #1e5128 0%, #4caf50 100%);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        
+        .search-section button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(76, 175, 80, 0.3);
+        }
+        
+        .weather-display {
+            background: linear-gradient(135deg, #e8f5e9 0%, #f1f8e9 100%);
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+        
+        .weather-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .weather-icon {
+            font-size: 60px;
+        }
+        
+        .weather-info h3 {
+            color: #1e5128;
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        
+        .weather-info p {
+            color: #666;
+            font-size: 16px;
+        }
+        /* CHARTS SECTION */
+        
+        .charts-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 30px 0;
+        }
+        
+        .chart-container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .chart-container h4 {
+            color: #1e5128;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        canvas {
+            max-width: 100%;
+        }
+        /* RECOMMENDATION SECTION */
+        
+        .recommendation {
+            background: linear-gradient(135deg, #4caf50 0%, #1e5128 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+        
+        .recommendation h3 {
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+        
+        .recommendation p {
+            line-height: 1.6;
+            margin: 10px 0;
+        }
+        
+        .recommended-crop {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ffeb3b;
+            margin-top: 15px;
+        }
+        /* FOOTER */
+        
+        footer {
+            background: linear-gradient(135deg, #0f3d1f 0%, #1e5128 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-top: 3px solid #4caf50;
+            margin-top: 40px;
+        }
+        
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 200px;
+            }
+            .content {
+                margin-left: 200px;
+                padding: 20px;
+            }
+            .search-section {
+                flex-direction: column;
+            }
+            .search-section input,
+            .search-section button {
+                width: 100%;
+            }
+            .charts-section {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .sidebar {
+                position: fixed;
+                transform: translateX(-100%);
+                width: 100%;
+                height: 100vh;
+                z-index: 999;
+                transition: 0.3s;
+            }
+            .sidebar.open {
+                transform: translateX(0);
+            }
+            .content {
+                margin-left: 0;
+                padding: 15px;
+            }
+            .weather-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="logo-section">
+            <div class="logo-img">🌾</div>
+            <div class="logo-text">
+                <h1 id="logoTitle">Agri Insights</h1>
+            </div>
+        </div>
+
+        <div class="header-controls">
+            <div class="lang-btn">
+                <button onclick="changeLang('en')">English</button>
+                <button onclick="changeLang('ta')">தமிழ்</button>
+            </div>
+            <a href="/logout" class="logout-btn" id="logoutBtn">Logout</a>
+        </div>
+    </header>
+
+    <!-- MAIN CONTAINER -->
+    <div class="main-container">
+        <!-- SIDEBAR -->
+        <div class="sidebar" id="sidebar">
+            <ul>
+                <li><a href="/home" id="nav0">🏠 Home</a></li>
+                <li><a href="/dashboard" id="nav1">📊 Dashboard</a></li>
+                <li><a href="/crop-variety" id="nav2">🌿 Crop Variety</a></li>
+                <li><a href="/weather" id="nav3">🌦️ Weather</a></li>
+                <li><a href="/market-price" id="nav4">💰 Market Price</a></li>
+                <li><a href="/chat-bot" id="nav5">🤖 Chat Bot</a></li>
+            </ul>
+        </div>
+
+        <!-- CONTENT -->
+        <div class="content">
+            <h2 id="pageTitle">🌦️ Weather Dashboard</h2>
+
+            <div class="weather-card">
+                <div class="search-section">
+                    <input type="text" id="cityInput" placeholder="Enter city name (e.g., Chennai, Coimbatore)">
+                    <button onclick="getWeather()" id="searchBtn">Search Weather</button>
+                </div>
+
+                <div id="weatherDisplay" style="display: none;">
+                    <div class="weather-display">
+                        <div class="weather-header">
+                            <div class="weather-icon" id="weatherIcon">🌤️</div>
+                            <div class="weather-info">
+                                <h3 id="cityName">Chennai</h3>
+                                <p id="weatherDesc">Partly Cloudy</p>
+                                <p id="weatherDetails"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="charts-section" id="chartsSection">
+                        <div class="chart-container">
+                            <h4 id="tempTitle">Temperature</h4>
+                            <canvas id="tempChart"></canvas>
+                        </div>
+
+                        <div class="chart-container">
+                            <h4 id="humidityTitle">Humidity</h4>
+                            <canvas id="humidityChart"></canvas>
+                        </div>
+
+                        <div class="chart-container">
+                            <h4 id="windTitle">Wind Speed</h4>
+                            <canvas id="windChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-container" style="margin-top: 30px;">
+                        <h4 id="forecastTitle">7-Day Rain Forecast</h4>
+                        <canvas id="forecastChart"></canvas>
+                    </div>
+
+                    <div class="recommendation" id="cropRecommendation">
+                        <h3 id="recommendTitle">✅ Recommended Crops for Your Location</h3>
+                        <p id="recommendText">Based on current weather conditions...</p>
+                        <div class="recommended-crop" id="recommendedCrop">🌾 Paddy</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p id="footerText">© 2026 Agri Insights | Smart Farming System</p>
+    </footer>
+
+    <script>
+        const API_KEY = 'bcf2386eb59fe31bbe738cfac5ca69a8';
+        let charts = {};
+
+        const translations = {
+            en: {
+                logoTitle: "Agri Insights",
+                pageTitle: "🌦️ Weather Dashboard",
+                searchBtn: "Search Weather",
+                tempTitle: "Temperature",
+                humidityTitle: "Humidity",
+                windTitle: "Wind Speed",
+                forecastTitle: "7-Day Rain Forecast",
+                recommendTitle: "✅ Recommended Crops for Your Location",
+                recommendText: "Based on current weather conditions...",
+                logoutBtn: "Logout",
+                nav0: "🏠 Home",
+                nav1: "📊 Dashboard",
+                nav2: "🌿 Crop Variety",
+                nav3: "🌦️ Weather",
+                nav4: "💰 Market Price",
+                nav5: "🤖 Chat Bot",
+                footerText: "© 2026 Agri Insights | Smart Farming System"
+            },
+            ta: {
+                logoTitle: "விவசாய நுண்ணறிவு",
+                pageTitle: "🌦️ வானிலை டாஷ்போர்டு",
+                searchBtn: "வானிலை தேடவும்",
+                tempTitle: "வெப்பநிலை",
+                humidityTitle: "ஈரப்பதம்",
+                windTitle: "காற்றின் வேகம்",
+                forecastTitle: "7 நாள் மழை முன்கணிப்பு",
+                recommendTitle: "✅ உங்கள் இடத்திற்கான பரிந்துரைக்கப்பட்ட பயிர்கள்",
+                recommendText: "தற்போதைய வானிலை நிலைமைகளின் அடிப்படையில்...",
+                logoutBtn: "வெளியேறு",
+                nav0: "🏠 வீடு",
+                nav1: "📊 டாஷ்போர்டு",
+                nav2: "🌿 பயிர் வகை",
+                nav3: "🌦️ வானிலை",
+                nav4: "💰 சந்தை விலை",
+                nav5: "🤖 சாட் போட்",
+                footerText: "© 2026 விவசாய நுண்ணறிவு | ஸ்மார்ட் விவசாய அமைப்பு"
+            }
+        };
+
+        function changeLang(lang) {
+            const trans = translations[lang];
+            localStorage.setItem('lang', lang);
+            Object.keys(trans).forEach(key => {
+                const element = document.getElementById(key);
+                if (element) {
+                    element.textContent = trans[key];
+                }
+            });
+        }
+
+        async function getWeather() {
+            const city = document.getElementById('cityInput').value || 'Chennai';
+
+            try {
+                const response = await fetch(`https://api.openweathermap.org/data/2.5/weather?q=${city},IN&appid=${API_KEY}&units=metric`);
+                const data = await response.json();
+
+                if (data.cod !== 200) {
+                    alert('City not found. Please enter a valid city name in India.');
+                    return;
+                }
+
+                const temp = data.main.temp;
+                const humidity = data.main.humidity;
+                const wind = data.wind.speed;
+                const description = data.weather[0].description;
+                const icon = data.weather[0].icon;
+
+                document.getElementById('cityName').textContent = data.name + ', ' + data.sys.country;
+                document.getElementById('weatherDesc').textContent = description.charAt(0).toUpperCase() + description.slice(1);
+                document.getElementById('weatherDetails').textContent = `Temp: ${temp}°C | Humidity: ${humidity}% | Wind: ${wind} m/s`;
+                document.getElementById('weatherIcon').textContent = getWeatherEmoji(icon);
+
+                document.getElementById('weatherDisplay').style.display = 'block';
+
+                createGauge('tempChart', 'Temperature', temp, 50);
+                createGauge('humidityChart', 'Humidity', humidity, 100);
+                createGauge('windChart', 'Wind Speed', wind, 20);
+
+                const geo = await fetch(`https://api.openweathermap.org/geo/1.0/direct?q=${city}&limit=1&appid=${API_KEY}`);
+                const geoData = await geo.json();
+
+                if (geoData.length > 0) {
+                    const lat = geoData[0].lat;
+                    const lon = geoData[0].lon;
+                    await getForecast(lat, lon, temp, humidity);
+                }
+            } catch (error) {
+                console.error(error);
+                alert('Error fetching weather data. Please try again.');
+            }
+        }
+
+        function getWeatherEmoji(icon) {
+            const iconMap = {
+                '01d': '☀️',
+                '01n': '🌙',
+                '02d': '⛅',
+                '02n': '☁️',
+                '03d': '☁️',
+                '03n': '☁️',
+                '04d': '☁️',
+                '04n': '☁️',
+                '09d': '🌧️',
+                '09n': '🌧️',
+                '10d': '🌧️',
+                '10n': '🌧️',
+                '11d': '⛈️',
+                '11n': '⛈️',
+                '13d': '❄️',
+                '13n': '❄️',
+                '50d': '🌫️',
+                '50n': '🌫️'
+            };
+            return iconMap[icon] || '🌤️';
+        }
+
+        function createGauge(canvasId, label, value, max) {
+            if (charts[canvasId]) {
+                charts[canvasId].destroy();
+            }
+
+            charts[canvasId] = new Chart(document.getElementById(canvasId), {
+                type: 'doughnut',
+                data: {
+                    datasets: [{
+                        data: [value, max - value],
+                        backgroundColor: ['#4caf50', '#e0e0e0'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    cutout: '70%',
+                    circumference: 180,
+                    rotation: 270,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            enabled: false
+                        }
+                    }
+                }
+            });
+        }
+
+        async function getForecast(lat, lon, temp, humidity) {
+            try {
+                const response = await fetch(`https://api.openweathermap.org/data/2.5/forecast?lat=${lat}&lon=${lon}&appid=${API_KEY}&units=metric`);
+                const data = await response.json();
+
+                let rainData = [];
+                let days = [];
+
+                for (let i = 0; i < data.list.length && days.length < 7; i += 8) {
+                    const item = data.list[i];
+                    days.push(new Date(item.dt * 1000).toLocaleDateString('en-US', {
+                        weekday: 'short'
+                    }));
+                    rainData.push(Math.round((item.pop || 0) * 100));
+                }
+
+                createForecastChart(days, rainData);
+                suggestCrop(temp, humidity, rainData[0]);
+            } catch (error) {
+                console.error(error);
+            }
+        }
+
+        function createForecastChart(days, rainData) {
+            if (charts['forecast']) {
+                charts['forecast'].destroy();
+            }
+
+            charts['forecast'] = new Chart(document.getElementById('forecastChart'), {
+                type: 'line',
+                data: {
+                    labels: days,
+                    datasets: [{
+                        label: 'Rain Probability (%)',
+                        data: rainData,
+                        borderColor: '#2196f3',
+                        backgroundColor: 'rgba(33,150,243,0.2)',
+                        fill: true,
+                        tension: 0.4,
+                        pointRadius: 5,
+                        pointBackgroundColor: '#2196f3'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            display: true
+                        },
+                        title: {
+                            display: true
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100
+                        }
+                    }
+                }
+            });
+        }
+
+        function suggestCrop(temp, humidity, rain) {
+            let crop = '🌾 Paddy';
+            let reason = '';
+
+            if (rain > 60 && humidity > 70) {
+                crop = '🌾 Paddy (Rice)';
+                reason = 'High rainfall and humidity - perfect for rice cultivation';
+            } else if (rain > 40 && temp < 30) {
+                crop = '🌽 Maize';
+                reason = 'Moderate rainfall - suitable for maize farming';
+            } else if (temp > 25 && rain < 50) {
+                crop = '🥜 Groundnut';
+                reason = 'Warm and dry conditions - ideal for groundnut';
+            } else if (temp > 30) {
+                crop = '🍅 Tomato';
+                reason = 'Hot weather suitable for tomato cultivation';
+            } else {
+                crop = '🌱 Millets';
+                reason = 'Dry climate conditions - suitable for millets';
+            }
+
+            document.getElementById('recommendedCrop').innerHTML = crop + '<br><small style="font-size: 14px; color: #ffeb3b;">' + reason + '</small>';
+        }
+
+        window.addEventListener('load', () => {
+            changeLang(localStorage.getItem('lang') || 'en');
+        });
+    </script>
+</body>
+
+</html>
